@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Deepshikha Gupta | AI & ML Engineer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --surface: #111118;
+      --card: #16161f;
+      --border: #2a2a3a;
+      --accent: #7c6af7;
+      --accent2: #c084fc;
+      --text: #e8e8f0;
+      --muted: #7a7a9a;
+      --green: #4ade80;
+      --glow: rgba(124, 106, 247, 0.18);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px;
+    }
+    .nav-logo {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1rem; color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: 0.875rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 6rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-glow {
+      position: absolute; top: 20%; left: 50%; transform: translateX(-50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(124,106,247,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 780px; text-align: center; position: relative; z-index: 1;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(124,106,247,0.15);
+      border: 1px solid rgba(124,106,247,0.4);
+      color: var(--accent2);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem; letter-spacing: 0.12em;
+      padding: 0.35rem 1rem; border-radius: 999px;
+      margin-bottom: 1.5rem;
+    }
+    .hero-name {
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #e8e8f0 30%, var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1rem;
+    }
+    .hero-sub {
+      font-size: 1.1rem; color: var(--muted); max-width: 520px; margin: 0 auto 2.5rem;
+    }
+    .hero-cta {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    }
+    .btn {
+      padding: 0.7rem 1.8rem; border-radius: 8px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.9rem; font-weight: 500;
+      text-decoration: none; cursor: pointer; transition: all 0.2s;
+      border: none; display: inline-flex; align-items: center; gap: 0.5rem;
+    }
+    .btn-primary {
+      background: var(--accent); color: #fff;
+      box-shadow: 0 0 24px rgba(124,106,247,0.35);
+    }
+    .btn-primary:hover { background: #6b59e8; box-shadow: 0 0 32px rgba(124,106,247,0.5); }
+    .btn-outline {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── SECTION BASE ── */
+    section { padding: 5rem 2rem; max-width: 960px; margin: 0 auto; }
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem; letter-spacing: 0.18em;
+      color: var(--accent); text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 700; letter-spacing: -0.02em;
+      margin-bottom: 2.5rem;
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start;
+    }
+    @media(max-width:640px){ .about-grid { grid-template-columns: 1fr; } }
+    .about-text { color: var(--muted); font-size: 1rem; line-height: 1.8; }
+    .about-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    }
+    .stat-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.2rem;
+      transition: border-color 0.2s;
+    }
+    .stat-card:hover { border-color: var(--accent); }
+    .stat-value {
+      font-size: 1.8rem; font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 0.25rem; }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem;
+    }
+    .skill-cat {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.4rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .skill-cat:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 24px var(--glow);
+    }
+    .skill-cat-icon { font-size: 1.5rem; margin-bottom: 0.6rem; }
+    .skill-cat-name {
+      font-size: 0.8rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--accent2); margin-bottom: 0.8rem;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .skill-tag {
+      background: rgba(124,106,247,0.1);
+      border: 1px solid rgba(124,106,247,0.25);
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem; padding: 0.25rem 0.65rem; border-radius: 5px;
+    }
+
+    /* ── PROJECTS ── */
+    .projects-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem;
+    }
+    .project-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 1.6rem;
+      display: flex; flex-direction: column; gap: 0.8rem;
+      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+      position: relative; overflow: hidden;
+    }
+    .project-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      opacity: 0; transition: opacity 0.25s;
+    }
+    .project-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 36px var(--glow);
+    }
+    .project-card:hover::before { opacity: 1; }
+    .project-icon { font-size: 1.6rem; }
+    .project-period {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem; color: var(--muted);
+    }
+    .project-name {
+      font-size: 1.05rem; font-weight: 600; letter-spacing: -0.01em;
+    }
+    .project-context {
+      font-size: 0.72rem; color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      background: rgba(124,106,247,0.1); padding: 0.2rem 0.6rem;
+      border-radius: 4px; width: fit-content;
+    }
+    .project-desc { font-size: 0.87rem; color: var(--muted); line-height: 1.7; }
+    .project-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+    .project-bullets li {
+      font-size: 0.83rem; color: var(--muted); padding-left: 1rem; position: relative;
+    }
+    .project-bullets li::before {
+      content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 0.75rem;
+    }
+    .project-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: auto; }
+    .stack-tag {
+      background: var(--surface); border: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem; color: var(--muted);
+      padding: 0.2rem 0.55rem; border-radius: 4px;
+    }
+
+    /* ── EDUCATION ── */
+    .edu-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 2rem;
+      display: flex; gap: 1.5rem; align-items: flex-start;
+    }
+    @media(max-width:560px){ .edu-card { flex-direction: column; } }
+    .edu-icon {
+      width: 52px; height: 52px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; flex-shrink: 0;
+    }
+    .edu-degree { font-size: 1.05rem; font-weight: 600; }
+    .edu-school { color: var(--accent2); font-size: 0.9rem; margin: 0.3rem 0; }
+    .edu-meta {
+      display: flex; gap: 1rem; flex-wrap: wrap; margin: 0.5rem 0;
+    }
+    .edu-meta span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem; color: var(--muted);
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 0.2rem 0.6rem; border-radius: 4px;
+    }
+    .edu-gpa {
+      font-size: 0.9rem; color: var(--green); font-weight: 600;
+    }
+    .coursework { margin-top: 1rem; }
+    .coursework-label {
+      font-size: 0.72rem; color: var(--muted); text-transform: uppercase;
+      letter-spacing: 0.1em; margin-bottom: 0.5rem;
+    }
+    .course-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .course-tag {
+      background: rgba(74,222,128,0.08); border: 1px solid rgba(74,222,128,0.2);
+      color: var(--green); font-size: 0.72rem;
+      padding: 0.2rem 0.6rem; border-radius: 5px;
+    }
+
+    /* ── CERTIFICATIONS ── */
+    .certs-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap: 1rem;
+    }
+    .cert-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.2rem 1.4rem;
+      display: flex; align-items: center; gap: 1rem;
+      transition: border-color 0.2s;
+    }
+    .cert-card:hover { border-color: var(--accent2); }
+    .cert-badge {
+      width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
+      background: linear-gradient(135deg, rgba(192,132,252,0.2), rgba(124,106,247,0.2));
+      border: 1px solid rgba(192,132,252,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .cert-name { font-size: 0.87rem; font-weight: 500; line-height: 1.3; }
+    .cert-issuer { font-size: 0.72rem; color: var(--muted); margin-top: 0.25rem; }
+
+    /* ── CONTACT ── */
+    #contact { text-align: center; padding-bottom: 6rem; }
+    .contact-desc { color: var(--muted); max-width: 420px; margin: 0 auto 2rem; }
+    .contact-links {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center; padding: 2rem;
+      color: var(--muted); font-size: 0.8rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      border: none; border-top: 1px solid var(--border);
+      max-width: 960px; margin: 0 auto;
+    }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .fade-in {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    @media(prefers-reduced-motion: reduce) {
+      .fade-in { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">deepshikha.dev</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-tag">⚡ Open to Internships · AI & ML</div>
+    <h1 class="hero-name">Deepshikha<br/>Gupta</h1>
+    <p class="hero-sub">Aspiring AI & ML Engineer building intelligent systems — from waste classification CNNs to fake profile detectors.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Projects →</a>
+      <a href="mailto:deepshikhagupta0209@gmail.com" class="btn btn-outline">✉ Get in touch</a>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="fade-in">
+    <p class="section-label">// about me</p>
+    <h2 class="section-title">Turning curiosity into code</h2>
+    <div class="about-grid">
+      <p class="about-text">
+        I'm a second-year B.Tech student in Artificial Intelligence & Machine Learning at Cambridge Institute of Technology, Bangalore. I love building real-world ML systems — whether it's a CNN that sorts your trash or a classifier that spots bots on social media.<br/><br/>
+        I'm currently looking for an internship where I can bring my problem-solving skills and Python/ML toolkit to meaningful projects.
+      </p>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-value">9.45</div>
+          <div class="stat-label">CGPA</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">4+</div>
+          <div class="stat-label">Projects built</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">2</div>
+          <div class="stat-label">NPTEL Certifications</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">2027</div>
+          <div class="stat-label">Expected Graduation</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="fade-in">
+    <p class="section-label">// tech stack</p>
+    <h2 class="section-title">What I work with</h2>
+    <div class="skills-grid">
+      <div class="skill-cat">
+        <div class="skill-cat-icon">🧠</div>
+        <div class="skill-cat-name">AI / ML</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">CNNs</span>
+          <span class="skill-tag">scikit-learn</span>
+          <span class="skill-tag">Image Processing</span>
+          <span class="skill-tag">Feature Engineering</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <div class="skill-cat-icon">💻</div>
+        <div class="skill-cat-name">Languages</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">Java</span>
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">C</span>
+          <span class="skill-tag">SQL</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <div class="skill-cat-icon">🌐</div>
+        <div class="skill-cat-name">Web</div>
+        <div class="skill-tags">
+          <span class="skill-tag">HTML5</span>
+          <span class="skill-tag">CSS3</span>
+          <span class="skill-tag">JavaScript</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <div class="skill-cat-icon">🗄️</div>
+        <div class="skill-cat-name">Data & Cloud</div>
+        <div class="skill-tags">
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">AWS</span>
+          <span class="skill-tag">Power BI</span>
+          <span class="skill-tag">Database Design</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <div class="skill-cat-icon">☕</div>
+        <div class="skill-cat-name">Java Ecosystem</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Java</span>
+          <span class="skill-tag">DSA</span>
+          <span class="skill-tag">OOP</span>
+          <span class="skill-tag">Swing / UI</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <div class="skill-cat-icon">🛠️</div>
+        <div class="skill-cat-name">Tools</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Git</span>
+          <span class="skill-tag">GitHub</span>
+          <span class="skill-tag">Power BI</span>
+          <span class="skill-tag">Jupyter</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="fade-in">
+    <p class="section-label">// projects</p>
+    <h2 class="section-title">Things I've built</h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-icon">♻️</div>
+        <div class="project-period">Jan – Feb 2026</div>
+        <div class="project-name">Waste Segregation using Image Processing</div>
+        <div class="project-context">Samsung Innovation Campus</div>
+        <ul class="project-bullets">
+          <li>CNN-based system to classify waste into multiple categories in real time.</li>
+          <li>Built image preprocessing pipeline to boost classification accuracy.</li>
+          <li>Trained & evaluated models on labeled waste datasets.</li>
+        </ul>
+        <div class="project-stack">
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">CNN</span>
+          <span class="stack-tag">Image Processing</span>
+          <span class="stack-tag">ML</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">🕵️</div>
+        <div class="project-period">Oct – Nov 2025</div>
+        <div class="project-name">Fake Profile Detection</div>
+        <div class="project-context">Academic Project</div>
+        <ul class="project-bullets">
+          <li>ML classifier to detect fake social media profiles from behavioral metadata.</li>
+          <li>Feature extraction from account attributes, user behavior & post patterns.</li>
+          <li>Full pipeline: preprocessing → feature engineering → model evaluation.</li>
+        </ul>
+        <div class="project-stack">
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">scikit-learn</span>
+          <span class="stack-tag">Feature Eng.</span>
+          <span class="stack-tag">Classification</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">🚆</div>
+        <div class="project-period">Apr – May 2025</div>
+        <div class="project-name">Railway Management System</div>
+        <div class="project-context">Academic Project</div>
+        <ul class="project-bullets">
+          <li>Relational DB for train schedules, ticket bookings & passenger data.</li>
+          <li>Normalized schema with optimized SQL queries for fast retrieval.</li>
+          <li>Maintained data integrity across all railway operations.</li>
+        </ul>
+        <div class="project-stack">
+          <span class="stack-tag">SQL</span>
+          <span class="stack-tag">DB Design</span>
+          <span class="stack-tag">Normalization</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">📊</div>
+        <div class="project-period">Sep – Oct 2025</div>
+        <div class="project-name">Java Sorting Visualizer</div>
+        <div class="project-context">Self-Initiated</div>
+        <ul class="project-bullets">
+          <li>Interactive app animating 5 sorting algorithms in real time.</li>
+          <li>Controls for speed, array size & random data generation.</li>
+          <li>Covers Bubble, Selection, Insertion, Merge & Quick Sort.</li>
+        </ul>
+        <div class="project-stack">
+          <span class="stack-tag">Java</span>
+          <span class="stack-tag">Algorithms</span>
+          <span class="stack-tag">GUI</span>
+          <span class="stack-tag">DSA</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="fade-in">
+    <p class="section-label">// education</p>
+    <h2 class="section-title">Academic background</h2>
+    <div class="edu-card">
+      <div class="edu-icon">🎓</div>
+      <div>
+        <div class="edu-degree">B.Tech in Artificial Intelligence & Machine Learning</div>
+        <div class="edu-school">Cambridge Institute of Technology, Bangalore</div>
+        <div class="edu-meta">
+          <span>Expected Aug 2027</span>
+          <span>Karnataka, India</span>
+        </div>
+        <div class="edu-gpa">CGPA: 9.45 / 10</div>
+        <div class="coursework">
+          <div class="coursework-label">Relevant Coursework</div>
+          <div class="course-tags">
+            <span class="course-tag">Applied ML</span>
+            <span class="course-tag">Algorithms & DS</span>
+            <span class="course-tag">Software Engineering</span>
+            <span class="course-tag">Operating Systems</span>
+            <span class="course-tag">Computer Architecture</span>
+            <span class="course-tag">Model-Based Programming</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="fade-in">
+    <p class="section-label">// certifications</p>
+    <h2 class="section-title">Verified learning</h2>
+    <div class="certs-grid">
+      <div class="cert-card">
+        <div class="cert-badge">📜</div>
+        <div>
+          <div class="cert-name">Data Structures & Algorithms using Java</div>
+          <div class="cert-issuer">NPTEL · Jul – Oct 2025</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-badge">🗃️</div>
+        <div>
+          <div class="cert-name">Database Management System</div>
+          <div class="cert-issuer">NPTEL · Jan – Mar 2025</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="fade-in">
+    <p class="section-label">// contact</p>
+    <h2 class="section-title">Let's work together</h2>
+    <p class="contact-desc">I'm actively looking for internship opportunities in AI/ML and software development. Drop me a message!</p>
+    <div class="contact-links">
+      <a href="mailto:deepshikhagupta0209@gmail.com" class="btn btn-primary">✉ deepshikhagupta0209@gmail.com</a>
+      <a href="https://github.com/Deepshikha123-cloud" target="_blank" class="btn btn-outline">⌥ GitHub Profile</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>built with ♥ by deepshikha gupta · 2026</span>
+</footer>
+
+<script>
+  // Scroll fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
